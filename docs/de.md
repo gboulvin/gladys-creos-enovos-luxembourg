@@ -1,21 +1,23 @@
 # Creos / Enovos Luxembourg
 
-Creos / Enovos Luxembourg-Integration für Gladys Assistant.
+Enovos-Energie- und Creos-Netztarife mit Leistungskomponente (2025) für Luxemburg.
 
 ## Installation
 
 1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
 2. Suchen Sie **Creos / Enovos Luxembourg** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+3. Warten Sie, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und tragen Sie die Preise Ihrer Rechnung ein: Enovos-Energie (€/kWh), Creos-Netz (€/kWh) und Creos-Leistungskomponente (€/kW Monatsspitze pro Monat). Die Preise werden **nicht online abgerufen** (die Integration macht keine Netzwerkaufrufe): passen Sie sie bei Tarifänderungen an. Die Standardwerte sind nur Beispiele.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Das Gerät **Enovos + Creos Tarif** veröffentlicht zwei Sensoren: den Gesamtenergiepreis (Enovos + Creos, €/kWh) und den Leistungspreis. Fügen Sie es Dashboards und Diagrammen hinzu. Die Schaltfläche **Verwendete Preise anzeigen** zeigt die gelesenen Werte. Die Integration bietet auch eine Energievertragsvorlage, _Enovos + Creos (Leistungskomponente)_: Wählen Sie sie im Vertragsassistenten, und Gladys bewertet Ihren Verbrauch mit Ihren Preisen. Die Leistungskomponente wird auf die Monatsspitze berechnet; hier trägt jedes Halbstundenintervall 1/1440 seiner eigenen Spitze, eine Näherung.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-creos-enovos-luxembourg/issues).
+- **Auslöser** _Tarif aktualisiert_: wird ausgelöst, wenn Sie einen Preis ändern (Filter nach Komponente: Energie, Netz, Leistung). Variablen: Komponente, Gesamtpreis, Leistungspreis.
+- **Aktion** _Energiekosten schätzen_: Kosten von N kWh bei einer Spitzenleistung; Ausgaben: Gesamt-, Energie-, Netz- und Leistungskosten.
+- **Widget** _Tarif Luxemburg_: verwendete Preise und Summe pro kWh.

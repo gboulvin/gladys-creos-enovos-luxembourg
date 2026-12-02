@@ -3,79 +3,126 @@
   "type": "device",
   "name": "Creos / Enovos Luxembourg",
   "description": {
-    "en": "Tarifs Enovos + tarif réseau Creos à composante de puissance (2025)",
-    "fr": "Intégration Creos / Enovos Luxembourg pour Gladys Assistant.",
-    "de": "Creos / Enovos Luxembourg-Integration für Gladys Assistant.",
-    "es": "Integración de Creos / Enovos Luxembourg para Gladys Assistant."
+    "en": "Enovos energy and Creos grid tariffs with power component (2025)",
+    "fr": "Tarifs Enovos et réseau Creos avec composante de puissance (2025)",
+    "de": "Enovos- und Creos-Netztarife mit Leistungskomponente (2025)",
+    "es": "Tarifas Enovos y de red Creos con componente de potencia (2025)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-creos-enovos-luxembourg:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-creos-enovos-luxembourg/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Your tariff",
+        "fr": "Votre tarif",
+        "de": "Ihr Tarif",
+        "es": "Su tarifa"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the prices of your bill: Enovos energy, Creos grid per kWh, and the Creos power component per kW of monthly peak. Prices are not fetched online: update them when your tariff changes.",
+        "fr": "Saisissez les prix de votre facture : énergie Enovos, réseau Creos par kWh et composante de puissance Creos par kW de pointe mensuelle. Les prix ne sont pas lus en ligne : mettez-les à jour quand votre tarif change.",
+        "de": "Geben Sie die Preise Ihrer Rechnung ein: Enovos-Energie, Creos-Netz pro kWh und Creos-Leistungskomponente pro kW Monatsspitze. Die Preise werden nicht online abgerufen: passen Sie sie bei Tarifänderungen an.",
+        "es": "Introduzca los precios de su factura: energía Enovos, red Creos por kWh y componente de potencia Creos por kW de punta mensual. Los precios no se leen en línea: actualícelos cuando cambie su tarifa."
+      }
     },
     {
-      "key": "latitude",
+      "key": "energy_price",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Enovos energy price (€/kWh)",
+        "fr": "Prix énergie Enovos (€/kWh)",
+        "de": "Enovos-Energiepreis (€/kWh)",
+        "es": "Precio energía Enovos (€/kWh)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Price of one kWh of energy, as on your Enovos bill.",
+        "fr": "Prix d'un kWh d'énergie, comme sur votre facture Enovos.",
+        "de": "Preis pro kWh Energie, wie auf Ihrer Enovos-Rechnung.",
+        "es": "Precio de un kWh de energía, como en su factura Enovos."
+      },
+      "placeholder": {
+        "en": "e.g. 0.18",
+        "fr": "ex. 0.18",
+        "de": "z. B. 0.18",
+        "es": "p. ej. 0.18"
+      },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "default": 0.18,
+      "min": 0,
+      "max": 10
     },
     {
-      "key": "longitude",
+      "key": "grid_price",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Creos grid price (€/kWh)",
+        "fr": "Prix réseau Creos (€/kWh)",
+        "de": "Creos-Netzpreis (€/kWh)",
+        "es": "Precio red Creos (€/kWh)"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Grid price per kWh, as on your bill.",
+        "fr": "Prix réseau par kWh, comme sur votre facture.",
+        "de": "Netzpreis pro kWh, wie auf Ihrer Rechnung.",
+        "es": "Precio de red por kWh, como en su factura."
+      },
+      "placeholder": {
+        "en": "e.g. 0.07",
+        "fr": "ex. 0.07",
+        "de": "z. B. 0.07",
+        "es": "p. ej. 0.07"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": 0.07,
+      "min": 0,
+      "max": 10
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "power_price",
+      "type": "number",
+      "label": {
+        "en": "Creos power price (€/kW/month)",
+        "fr": "Prix puissance Creos (€/kW/mois)",
+        "de": "Creos-Leistungspreis (€/kW/Monat)",
+        "es": "Precio potencia Creos (€/kW/mes)"
+      },
+      "description": {
+        "en": "Power component: price per kW of monthly peak.",
+        "fr": "Composante de puissance : prix par kW de pointe mensuelle.",
+        "de": "Leistungskomponente: Preis pro kW Monatsspitze.",
+        "es": "Componente de potencia: precio por kW de punta mensual."
+      },
+      "placeholder": {
+        "en": "e.g. 4.5",
+        "fr": "ex. 4.5",
+        "de": "z. B. 4.5",
+        "es": "p. ej. 4.5"
+      },
+      "required": true,
+      "default": 4.5,
+      "min": 0,
+      "max": 100
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the prices are published, in seconds (one minute minimum).",
+        "fr": "Fréquence de publication des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise veröffentlicht werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de publicación de los precios, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +132,242 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "show_tariff",
+      "label": {
+        "en": "Show the prices in use",
+        "fr": "Afficher les prix utilisés",
+        "de": "Verwendete Preise anzeigen",
+        "es": "Mostrar los precios en uso"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "tariff_updated",
+      "label": {
+        "en": "Tariff updated",
+        "fr": "Tarif mis à jour",
+        "de": "Tarif aktualisiert",
+        "es": "Tarifa actualizada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A price of the tariff was changed in the configuration.",
+        "fr": "Un prix du tarif a été modifié dans la configuration.",
+        "de": "Ein Preis des Tarifs wurde in der Konfiguration geändert.",
+        "es": "Se cambió un precio de la tarifa en la configuración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Tariff device",
+            "fr": "Appareil tarif",
+            "de": "Tarifgerät",
+            "es": "Dispositivo de tarifa"
+          }
         },
         {
-          "key": "target",
+          "key": "component",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Component changed",
+            "fr": "Composante modifiée",
+            "de": "Geänderte Komponente",
+            "es": "Componente modificado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "energy",
+              "label": {
+                "en": "Enovos energy",
+                "fr": "Énergie Enovos",
+                "de": "Enovos-Energie",
+                "es": "Energía Enovos"
+              }
+            },
+            {
+              "value": "grid",
+              "label": {
+                "en": "Creos grid",
+                "fr": "Réseau Creos",
+                "de": "Creos-Netz",
+                "es": "Red Creos"
+              }
+            },
+            {
+              "value": "power",
+              "label": {
+                "en": "Creos power",
+                "fr": "Puissance Creos",
+                "de": "Creos-Leistung",
+                "es": "Potencia Creos"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "component",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Component changed",
+            "fr": "Composante modifiée",
+            "de": "Geänderte Komponente",
+            "es": "Componente modificado"
+          }
+        },
+        {
+          "key": "total_price",
+          "type": "number",
+          "label": {
+            "en": "Total price (€/kWh)",
+            "fr": "Prix total (€/kWh)",
+            "de": "Gesamtpreis (€/kWh)",
+            "es": "Precio total (€/kWh)"
+          }
+        },
+        {
+          "key": "power_price",
+          "type": "number",
+          "label": {
+            "en": "Power price (€/kW/month)",
+            "fr": "Prix puissance (€/kW/mois)",
+            "de": "Leistungspreis (€/kW/Monat)",
+            "es": "Precio potencia (€/kW/mes)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "estimate_cost",
+      "label": {
+        "en": "Estimate an energy cost",
+        "fr": "Estimer un coût d'énergie",
+        "de": "Energiekosten schätzen",
+        "es": "Estimar un coste de energía"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Cost of an energy amount at a peak power with your tariff.",
+        "fr": "Coût d'une énergie à une puissance de pointe avec votre tarif.",
+        "de": "Kosten einer Energiemenge bei Spitzenleistung mit Ihrem Tarif.",
+        "es": "Coste de una energía a una potencia punta con su tarifa."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "kwh",
+          "type": "number",
+          "label": {
+            "en": "Energy (kWh)",
+            "fr": "Énergie (kWh)",
+            "de": "Energie (kWh)",
+            "es": "Energía (kWh)"
+          },
+          "required": true,
+          "default": 1,
+          "min": 0,
+          "max": 100000
+        },
+        {
+          "key": "power_kw",
+          "type": "number",
+          "label": {
+            "en": "Peak power (kW)",
+            "fr": "Puissance de pointe (kW)",
+            "de": "Spitzenleistung (kW)",
+            "es": "Potencia punta (kW)"
+          },
+          "required": false,
+          "default": 0,
+          "min": 0,
+          "max": 1000
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "total_cost",
+          "type": "number",
+          "label": {
+            "en": "Total cost (€)",
+            "fr": "Coût total (€)",
+            "de": "Gesamtkosten (€)",
+            "es": "Coste total (€)"
+          }
+        },
+        {
+          "key": "energy_cost",
+          "type": "number",
+          "label": {
+            "en": "Enovos energy cost (€)",
+            "fr": "Coût énergie Enovos (€)",
+            "de": "Enovos-Energiekosten (€)",
+            "es": "Coste energía Enovos (€)"
+          }
+        },
+        {
+          "key": "grid_cost",
+          "type": "number",
+          "label": {
+            "en": "Creos grid cost (€)",
+            "fr": "Coût réseau Creos (€)",
+            "de": "Creos-Netzkosten (€)",
+            "es": "Coste red Creos (€)"
+          }
+        },
+        {
+          "key": "power_cost",
+          "type": "number",
+          "label": {
+            "en": "Creos power cost (€)",
+            "fr": "Coût puissance Creos (€)",
+            "de": "Creos-Leistungskosten (€)",
+            "es": "Coste potencia Creos (€)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "tariff_status",
+      "label": {
+        "en": "Luxembourg tariff",
+        "fr": "Tarif Luxembourg",
+        "de": "Tarif Luxemburg",
+        "es": "Tarifa Luxemburgo"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Energy, grid and power prices in use, and the total per kWh.",
+        "fr": "Prix énergie, réseau et puissance utilisés, et total par kWh.",
+        "de": "Verwendete Energie-, Netz- und Leistungspreise und Summe pro kWh.",
+        "es": "Precios de energía, red y potencia en uso, y total por kWh."
+      },
+      "icon": "zap"
     }
-  ]
+  ],
+  "countries": ["LU"],
+  "energy_contracts": {
+    "templates": [
+      {
+        "key": "enovos-creos-power",
+        "name": {
+          "en": "Enovos + Creos (power component)",
+          "fr": "Enovos + Creos (composante de puissance)",
+          "de": "Enovos + Creos (Leistungskomponente)",
+          "es": "Enovos + Creos (componente de potencia)"
+        },
+        "country": "LU",
+        "currency": "EUR",
+        "timezone": "Europe/Luxembourg",
+        "pricing_mode": "delegated",
+        "version": "1"
+      }
+    ]
+  }
 }
