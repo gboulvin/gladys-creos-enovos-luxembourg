@@ -1,6 +1,6 @@
 {
   "name": "gladys-creos-enovos-luxembourg",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Creos / Enovos Luxembourg integration for Gladys Assistant: Enovos energy and Creos grid tariffs with power component.",
   "type": "module",

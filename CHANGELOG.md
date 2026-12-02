@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Enovos + Creos tariff device (total energy price and power price), configured from the user's bill.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, demo triggers, actions and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-creos-enovos-luxembourg/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-creos-enovos-luxembourg/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-creos-enovos-luxembourg/releases/tag/v1.1.0
